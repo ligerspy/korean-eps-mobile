@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ne"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Korean EPS Admin</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;font-family:Inter,'Noto Sans KR','Noto Sans Devanagari',system-ui,sans-serif;color:#f5f3ff;background:radial-gradient(600px 400px at 85% -5%,rgba(217,70,239,.45),transparent 60%),radial-gradient(600px 500px at -10% 30%,rgba(59,130,246,.4),transparent 60%),#0b0618;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.wrap{position:relative;max-width:860px;margin:auto;padding:14px 12px 60px}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:18px;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.35);margin:14px 0}
+.top{display:flex;align-items:center;gap:12px}.top img{width:48px;height:48px;border-radius:14px}.top h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:1.35rem}.top small{color:#c4b5fd}
+.hidden{display:none!important}.msg{min-height:1.3em;color:#fda4af;font-weight:700}.ok{color:#6ee7b7!important}
+input,select{width:100%;min-height:52px;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;margin:5px 0 12px}input::placeholder{color:#a5b4fc}label{font-weight:700;font-size:.9rem;color:#ddd6fe}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:48px;padding:11px 16px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);touch-action:manipulation}
+button.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}button.danger{background:rgba(220,38,38,.75)}button.small{min-height:44px;padding:8px 12px;font-size:.9rem}button:disabled{opacity:.45}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav button{white-space:nowrap;background:rgba(255,255,255,.1)}nav button.on{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;text-align:center}.stat b{font-size:1.7rem;display:block}.stat span{color:#c4b5fd;font-size:.85rem}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;margin:8px 0}.ko{font-weight:900;font-size:1.15rem}.sub{color:#c4b5fd;font-size:.88rem;overflow-wrap:anywhere}.badge{background:rgba(219,39,119,.35);border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.grid2{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+a{color:#f0abfc}
+</style></head><body><div class="wrap">
+<div class="top"><img src="logo.png" alt=""><div><h1>Korean EPS Admin</h1><small>कोरियन ईपीएस · admin panel</small></div></div>
+
+<section class="glass" id="gate">
+<h2>Login</h2><p class="sub">Admin password hala. Password yo page ko code ma chhaina, backend le check garcha.</p>
+<label>Password</label>
+<div class="row"><input id="pw" type="password" autocomplete="current-password" placeholder="Password"><button class="ghost" type="button" id="showPw" style="flex:0 0 64px">Dekhau</button></div>
+<button id="loginBtn" style="width:100%">Login gara</button>
+<p class="msg" id="gateMsg"></p>
+</section>
+
+<div id="panel" class="hidden">
+<nav>
+<button data-tab="stats" class="on">Stats</button><button data-tab="words">शब्द</button><button data-tab="daily">Daily 10</button><button data-tab="backup">Backup</button>
+<button id="logout" class="ghost">Logout</button>
+</nav>
+<p class="msg ok" id="flash"></p>
+
+<section class="glass tab" id="tab-stats"><h2>Stats</h2>
+<div class="stats">
+<div class="stat"><b id="stTotal">–</b><span>जम्मा शब्द</span></div>
+<div class="stat"><b id="stBase">–</b><span>Base शब्द</span></div>
+<div class="stat"><b id="stCustom">–</b><span>Admin थपेको</span></div>
+<div class="stat"><b id="stCats">–</b><span>Category</span></div>
+</div><p class="sub" id="stUpdated"></p>
+<p><a href="./">Website khola</a> · <a href="https://korean-eps.netlify.app/admin.html">Netlify admin</a></p></section>
+
+<section class="glass tab hidden" id="tab-words"><h2 id="wordFormTitle">नयाँ शब्द थपा</h2>
+<div class="grid2">
+<div><label>Korean *</label><input id="wKo" placeholder="예: 학교"></div>
+<div><label>Romanization</label><input id="wRom" placeholder="hakgyo"></div>
+<div><label>Nepali अर्थ *</label><input id="wNe" placeholder="विद्यालय"></div>
+<div><label>English</label><input id="wEn" placeholder="school"></div>
+<div><label>Category</label><input id="wCat" list="catList" placeholder="क्रियापद"><datalist id="catList"></datalist></div>
+</div>
+<div class="row"><button id="saveWord">Save gara</button><button id="cancelEdit" class="ghost hidden">Cancel</button></div>
+<p class="msg" id="wordMsg"></p>
+<h3>शब्द खोजा</h3><input id="search" placeholder="Korean / Nepali / English / category">
+<p class="sub" id="listCount"></p><div id="wordList"></div>
+</section>
+
+<section class="glass tab hidden" id="tab-daily"><h2>Daily 10</h2>
+<p class="sub" id="dailyStatus"></p><div id="dailyList"></div>
+<div class="row"><button id="dailyAuto" class="ghost">Auto 10</button><button id="dailyRandom" class="ghost">Random 10</button><button id="dailyClear" class="danger">Auto ma farkau</button></div>
+<p></p><button id="dailySave" style="width:100%">Daily 10 save gara</button>
+<p class="msg" id="dailyMsg"></p>
+<h3>शब्द छhana</h3><input id="dailySearch" placeholder="खोजा"><div id="dailyPicker"></div>
+</section>
+
+<section class="glass tab hidden" id="tab-backup"><h2>Export / Import</h2>
+<p class="sub">Admin data (custom शब्द, edit, delete, Daily 10) JSON file ma.</p>
+<div class="row"><button id="exportBtn">Export download</button></div>
+<p></p><label>Import file</label><input id="importFile" type="file" accept=".json,application/json">
+<p class="msg" id="backupMsg"></p></section>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+// GitHub Pages bata pani puranai Netlify backend use huncha.
+// NOTE: backend ma CORS header chahinchha (content.mjs ma rakheko chha, Netlify deploy pachhi matra chalchha).
+const API='https://korean-eps.netlify.app/.netlify/functions/content';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PW=sessionStorage.getItem('keps_gh_admin_pw')||'';
+let DATA=null;          // backend data purai (questions sahit, save garda naharaos)
+let ALL=[];             // base + custom merged (display)
+let editKey=null;       // {ko, custom}
+let dailySel=null;
+
+async function apiPost(payload){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+  let j={};try{j=await r.json()}catch(e){}
+  return{ok:r.ok,status:r.status,j};
+}
+async function pull(){
+  const r=await fetch(API,{cache:'no-store'});
+  if(!r.ok)throw new Error('backend '+r.status);
+  const d=await r.json();
+  DATA={words:d.words||[],questions:d.questions||[],editedWords:d.editedWords||{},editedQuestions:d.editedQuestions||{},
+        deletedWords:d.deletedWords||[],deletedQuestions:d.deletedQuestions||[],daily:kepsCleanDaily(d.daily)};
+  DATA._updatedAt=d.updatedAt||null;
+  rebuild();
+}
+function rebuild(){
+  // data.js ko WORDS base ho; teslai na bigari copy bata merge
+  const base=WORDS.filter(w=>!w._custom&&!w._origKo);
+  ALL=[];
+  base.forEach(w=>{
+    if(DATA.deletedWords.includes(w.ko))return;
+    if(DATA.editedWords[w.ko])ALL.push({...DATA.editedWords[w.ko],_origKo:w.ko});
+    else ALL.push({...w});
+  });
+  DATA.words.forEach(w=>{if(w&&w.ko&&w.ne)ALL.push({...w,_custom:true});});
+}
+async function saveAll(msg){
+  const { _updatedAt, ...data }=DATA;
+  const r=await apiPost({action:'save',password:PW,data});
+  if(!r.ok)throw new Error(r.j.error||('save fail '+r.status));
+  DATA._updatedAt=r.j.updatedAt;
+  // main site le cache bata pani dekhauos
+  try{localStorage.setItem('keps_remote_v2',JSON.stringify({...data,updatedAt:r.j.updatedAt}));}catch(e){}
+  rebuild();renderAll();
+  $('flash').textContent=msg||'Save bhayo.';
+}
+function guard(fn){return async(...a)=>{try{await fn(...a)}catch(e){$('flash').className='msg';$('flash').textContent='Error: '+e.message+' (CORS/backend check gara)';}};}
+
+function renderAll(){
+  $('stTotal').textContent=ALL.length;
+  $('stBase').textContent=ALL.filter(w=>!w._custom).length;
+  $('stCustom').textContent=ALL.filter(w=>w._custom).length;
+  const cats=[...new Set(ALL.map(w=>w.cat).filter(Boolean))];
+  $('stCats').textContent=cats.length;
+  $('catList').innerHTML=cats.map(c=>'<option value="'+esc(c)+'">').join('');
+  $('stUpdated').textContent=DATA._updatedAt?('Pachhillo update: '+new Date(DATA._updatedAt).toLocaleString()):'';
+  renderWords();initDaily();renderDaily();
+}
+function renderWords(){
+  const q=$('search').value.trim().toLowerCase();
+  const r=ALL.filter(w=>!q||(w.ko+' '+(w.rom||'')+' '+w.ne+' '+(w.en||'')+' '+(w.cat||'')).toLowerCase().includes(q));
+  $('listCount').textContent=r.length+' शब्द'+(r.length>100?' (pahilo 100 dekhako)':'');
+  $('wordList').innerHTML=r.slice(0,100).map(w=>{
+    const key=esc(w._origKo||w.ko);
+    return '<div class="item"><div><span class="ko">'+esc(w.ko)+'</span> '+(w._custom?'<span class="badge">admin</span>':w._origKo?'<span class="badge">edit</span>':'')+
+    '<div class="sub">'+esc(w.rom||'')+' · '+esc(w.ne)+' · '+esc(w.en||'')+' · '+esc(w.cat||'')+'</div></div>'+
+    '<div class="row" style="flex:0 0 auto"><button class="small ghost" data-edit="'+key+'" data-custom="'+(w._custom?1:0)+'">Edit</button>'+
+    '<button class="small danger" data-del="'+key+'" data-custom="'+(w._custom?1:0)+'">Delete</button></div></div>';
+  }).join('')||'<p class="sub">Kehi bhetiyena.</p>';
+}
+$('wordList').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');
+  if(ed)startEdit(ed.dataset.edit,ed.dataset.custom==='1');
+  if(del)guard(deleteWord)(del.dataset.del,del.dataset.custom==='1');
+});
+function startEdit(key,custom){
+  const w=ALL.find(x=>custom?(x._custom&&x.ko===key):((x._origKo||x.ko)===key&&!x._custom));
+  if(!w)return;editKey={key,custom};
+  $('wKo').value=w.ko;$('wRom').value=w.rom||'';$('wNe').value=w.ne;$('wEn').value=w.en||'';$('wCat').value=w.cat||'';
+  $('wordFormTitle').textContent='शब्द edit gara';$('cancelEdit').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetForm(){editKey=null;['wKo','wRom','wNe','wEn','wCat'].forEach(id=>$(id).value='');
+  $('wordFormTitle').textContent='नयाँ शब्द थपा';$('cancelEdit').classList.add('hidden');}
+$('cancelEdit').onclick=resetForm;
+$('saveWord').onclick=guard(async()=>{
+  const w={ko:$('wKo').value.trim(),rom:$('wRom').value.trim(),ne:$('wNe').value.trim(),en:$('wEn').value.trim(),cat:$('wCat').value.trim()||'custom'};
+  if(!w.ko||!w.ne){$('wordMsg').textContent='Korean ra Nepali अर्थ chahinchha.';return;}
+  if(!editKey&&ALL.some(x=>x.ko===w.ko)){$('wordMsg').textContent='Yo शब्द pahile nai chha.';return;}
+  if(editKey&&editKey.custom){const i=DATA.words.findIndex(x=>x.ko===editKey.key);if(i>=0)DATA.words[i]=w;else DATA.words.push(w);}
+  else if(editKey){DATA.editedWords[editKey.key]=w;}
+  else DATA.words.push(w);
+  $('wordMsg').textContent='';resetForm();
+  await saveAll('शब्द save bhayo: '+w.ko);
+});
+async function deleteWord(key,custom){
+  if(!confirm(key+' delete garne ho?'))return;
+  if(custom)DATA.words=DATA.words.filter(x=>x.ko!==key);
+  else{delete DATA.editedWords[key];if(!DATA.deletedWords.includes(key))DATA.deletedWords.push(key);}
+  await saveAll('Delete bhayo: '+key);
+}
+let searchT;$('search').addEventListener('input',()=>{clearTimeout(searchT);searchT=setTimeout(renderWords,180);});
+
+// Daily 10
+function dailyWord(ko){return ALL.find(w=>w.ko===ko||w._origKo===ko);}
+function autoDaily(){const idx=[...ALL.keys()];let seed=(()=>{const d=new Date();return d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();})();
+  for(let i=idx.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=Math.floor(seed/233280*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  return idx.slice(0,10).map(i=>ALL[i]);}
+function initDaily(){const sel=DATA.daily;dailySel=(sel&&sel.date===kepsToday())?sel.words.filter(ko=>dailyWord(ko)):null;}
+function renderDaily(){
+  const auto=!dailySel,list=auto?autoDaily():dailySel.map(dailyWord).filter(Boolean);
+  $('dailyStatus').textContent=auto?'Ahile auto chha — site le aafai chhaneko 10.':'Timile chhaneko Daily 10 chalirako chha ('+kepsToday()+').';
+  $('dailyList').innerHTML=list.map((w,i)=>'<div class="item"><div><b>'+(i+1)+'.</b> <span class="ko">'+esc(w.ko)+'</span><div class="sub">'+esc(w.rom||'')+' · '+esc(w.ne)+'</div></div>'+
+    (auto?'':'<div class="row" style="flex:0 0 auto"><button class="small ghost" data-up="'+i+'">↑</button><button class="small ghost" data-down="'+i+'">↓</button><button class="small danger" data-rm="'+i+'">Hataune</button></div>')+'</div>').join('');
+  renderDailyPicker();
+}
+function renderDailyPicker(){
+  const q=$('dailySearch').value.trim().toLowerCase();
+  const r=ALL.filter(w=>!q||(w.ko+' '+(w.rom||'')+' '+w.ne+' '+(w.en||'')).toLowerCase().includes(q)).slice(0,50);
+  $('dailyPicker').innerHTML=r.map(w=>'<div class="item"><div><span class="ko">'+esc(w.ko)+'</span><div class="sub">'+esc(w.ne)+' · '+esc(w.cat||'')+'</div></div><button class="small" data-add="'+esc(w.ko)+'">Thapa</button></div>').join('');
+}
+function ensureDaily(){if(!dailySel)dailySel=autoDaily().map(w=>w.ko);}
+$('dailyList').addEventListener('click',e=>{
+  const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-down]'),rm=e.target.closest('[data-rm]');
+  if(up){const i=+up.dataset.up;if(i>0)[dailySel[i],dailySel[i-1]]=[dailySel[i-1],dailySel[i]];}
+  if(dn){const i=+dn.dataset.down;if(i<dailySel.length-1)[dailySel[i],dailySel[i+1]]=[dailySel[i+1],dailySel[i]];}
+  if(rm)dailySel.splice(+rm.dataset.rm,1);
+  if(up||dn||rm)renderDaily();
+});
+$('dailyPicker').addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');if(!b)return;ensureDaily();
+  if(dailySel.includes(b.dataset.add)){$('dailyMsg').textContent='Pahile nai chha.';return;}
+  if(dailySel.length>=10){$('dailyMsg').textContent='10 pugisakyo.';return;}
+  dailySel.push(b.dataset.add);$('dailyMsg').textContent='';renderDaily();
+});
+let dailyT;$('dailySearch').addEventListener('input',()=>{clearTimeout(dailyT);dailyT=setTimeout(renderDailyPicker,180);});
+$('dailyAuto').onclick=()=>{dailySel=autoDaily().map(w=>w.ko);renderDaily();};
+$('dailyRandom').onclick=()=>{const p=[...ALL];for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}dailySel=p.slice(0,10).map(w=>w.ko);renderDaily();};
+$('dailySave').onclick=guard(async()=>{ensureDaily();if(!dailySel.length){$('dailyMsg').textContent='Kamti ma 1 chhana.';return;}
+  DATA.daily={date:kepsToday(),words:[...dailySel]};await saveAll('Daily 10 save bhayo.');});
+$('dailyClear').onclick=guard(async()=>{if(!confirm('Auto ma farkaune ho?'))return;DATA.daily=null;dailySel=null;await saveAll('Daily 10 auto bhayo.');});
+
+// Backup
+$('exportBtn').onclick=()=>{
+  const {_updatedAt,...data}=DATA;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='korean-eps-admin-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('importFile').addEventListener('change',guard(async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const d=JSON.parse(await f.text());
+  if(!d||!Array.isArray(d.words))throw new Error('file milena');
+  if(!confirm('Import garda ahile ko admin data ferinchha. Garne ho?'))return;
+  DATA={words:d.words||[],questions:d.questions||[],editedWords:d.editedWords||{},editedQuestions:d.editedQuestions||{},
+        deletedWords:d.deletedWords||[],deletedQuestions:d.deletedQuestions||[],daily:kepsCleanDaily(d.daily),_updatedAt:DATA._updatedAt};
+  await saveAll('Import bhayo.');
+}));
+
+// Tabs / gate
+document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav [data-tab]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+b.dataset.tab));
+});
+$('showPw').onclick=()=>{const i=$('pw');i.type=i.type==='password'?'text':'password';};
+$('logout').onclick=()=>{sessionStorage.removeItem('keps_gh_admin_pw');location.reload();};
+async function unlock(){
+  await pull();
+  $('gate').classList.add('hidden');$('panel').classList.remove('hidden');
+  renderAll();
+}
+$('loginBtn').onclick=async()=>{
+  const p=$('pw').value.trim();if(!p)return;
+  $('gateMsg').className='msg';$('gateMsg').textContent='Check gardai…';
+  try{
+    const r=await apiPost({action:'verify',password:p});
+    if(!r.ok){$('gateMsg').textContent=r.j.error||'Login milena.';return;}
+    PW=p;sessionStorage.setItem('keps_gh_admin_pw',p);
+    await unlock();
+  }catch(e){$('gateMsg').textContent='Backend pugena — CORS deploy bhako chha ki check gara.';}
+};
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
+if(PW){apiPost({action:'verify',password:PW}).then(r=>{if(r.ok)return unlock();}).catch(()=>{});}
+</script></body></html>

@@ -39,7 +39,7 @@ const KEPS_REMOTE_KEY='keps_remote_v2';
 function kepsRemoteData(){try{const d=JSON.parse(localStorage.getItem(KEPS_REMOTE_KEY)||'{}');return{words:Array.isArray(d.words)?d.words:[],questions:Array.isArray(d.questions)?d.questions:[],editedWords:d.editedWords||{},editedQuestions:d.editedQuestions||{},deletedWords:Array.isArray(d.deletedWords)?d.deletedWords:[],deletedQuestions:Array.isArray(d.deletedQuestions)?d.deletedQuestions:[],daily:kepsCleanDaily(d.daily),updatedAt:d.updatedAt||null};}catch(e){return{words:[],questions:[],editedWords:{},editedQuestions:{},deletedWords:[],deletedQuestions:[],daily:null,updatedAt:null};}}
 // Backend bata sabai visitor ko lagi thapeko content lyaune; fail bhaye cache/local matra, site bigrinna.
 async function kepsFetchRemote(){try{
-  const r=await fetch('/.netlify/functions/content',{cache:'no-store'});
+  const r=await fetch('https://korean-eps.netlify.app/.netlify/functions/content',{cache:'no-store'});
   if(!r.ok)return false;
   const d=await r.json();
   const prev=kepsRemoteData();
