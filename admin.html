@@ -25,10 +25,10 @@ a{color:#f0abfc}
 <div class="top"><img src="logo.png" alt=""><div><h1>Korean EPS Admin</h1><small>कोरियन ईपीएस · admin panel</small></div></div>
 
 <section class="glass" id="gate">
-<h2>Login</h2><p class="sub">Admin password hala. Password yo page ko code ma chhaina, backend le check garcha.</p>
+<h2 id="gateTitle">Login</h2><p class="sub" id="gateSub">Admin password hala.</p><p class="sub">⚠️ Yo admin GitHub-only ho: password ra sabai change <b>yo device ko browser ma matra</b> save huncha, aru visitor lai dekhdaina. Sabai lai dekhauna Export garera file pathau / site update gara.</p>
 <label>Password</label>
 <div class="row"><input id="pw" type="password" autocomplete="current-password" placeholder="Password"><button class="ghost" type="button" id="showPw" style="flex:0 0 64px">Dekhau</button></div>
-<button id="loginBtn" style="width:100%">Login gara</button>
+<div id="pw2Wrap" class="hidden"><label>Password feri hala (confirm)</label><input id="pw2" type="password" autocomplete="new-password" placeholder="Confirm password"></div><button id="loginBtn" style="width:100%">Login gara</button>
 <p class="msg" id="gateMsg"></p>
 </section>
 
@@ -46,7 +46,7 @@ a{color:#f0abfc}
 <div class="stat"><b id="stCustom">–</b><span>Admin थपेको</span></div>
 <div class="stat"><b id="stCats">–</b><span>Category</span></div>
 </div><p class="sub" id="stUpdated"></p>
-<p><a href="./">Website khola</a> · <a href="https://korean-eps.netlify.app/admin.html">Netlify admin</a></p></section>
+<p><a href="./">Website khola</a></p><p class="sub">⚠️ Device-only: yaha thapeko/edit gareko शब्द yo device ma matra dekhincha. 894 शब्द site ma static chha, sabai lai dekhincha.</p></section>
 
 <section class="glass tab hidden" id="tab-words"><h2 id="wordFormTitle">नयाँ शब्द थपा</h2>
 <div class="grid2">
@@ -71,7 +71,7 @@ a{color:#f0abfc}
 </section>
 
 <section class="glass tab hidden" id="tab-backup"><h2>Export / Import</h2>
-<p class="sub">Admin data (custom शब्द, edit, delete, Daily 10) JSON file ma.</p>
+<p class="sub">Admin data (yo device ko custom शब्द, edit, delete, Daily 10) JSON file ma. Arko device ma lana Export/Import gara.</p>
 <div class="row"><button id="exportBtn">Export download</button></div>
 <p></p><label>Import file</label><input id="importFile" type="file" accept=".json,application/json">
 <p class="msg" id="backupMsg"></p></section>
@@ -79,51 +79,40 @@ a{color:#f0abfc}
 
 <script src="data.js"></script>
 <script>
-// GitHub Pages bata pani puranai Netlify backend use huncha.
-// NOTE: backend ma CORS header chahinchha (content.mjs ma rakheko chha, Netlify deploy pachhi matra chalchha).
-const API='https://korean-eps.netlify.app/.netlify/functions/content';
+// GitHub-only admin: backend chhaina. Password hash + data yo device ko localStorage ma matra.
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let PW=sessionStorage.getItem('keps_gh_admin_pw')||'';
+const PW_KEY='keps_gh_admin_hash';
+async function hashPw(p){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('keps:'+p));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
 let DATA=null;          // backend data purai (questions sahit, save garda naharaos)
 let ALL=[];             // base + custom merged (display)
 let editKey=null;       // {ko, custom}
 let dailySel=null;
 
-async function apiPost(payload){
-  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
-  let j={};try{j=await r.json()}catch(e){}
-  return{ok:r.ok,status:r.status,j};
-}
-async function pull(){
-  const r=await fetch(API,{cache:'no-store'});
-  if(!r.ok)throw new Error('backend '+r.status);
-  const d=await r.json();
+function pull(){
+  const d=kepsAdminData();
   DATA={words:d.words||[],questions:d.questions||[],editedWords:d.editedWords||{},editedQuestions:d.editedQuestions||{},
-        deletedWords:d.deletedWords||[],deletedQuestions:d.deletedQuestions||[],daily:kepsCleanDaily(d.daily)};
-  DATA._updatedAt=d.updatedAt||null;
+        deletedWords:d.deletedWords||[],deletedQuestions:d.deletedQuestions||[],daily:d.daily===undefined?kepsCleanDaily(STATIC_DAILY):d.daily};
+  try{DATA._updatedAt=JSON.parse(localStorage.getItem(KEPS_ADMIN_KEY)||'{}').updatedAt||null;}catch(e){DATA._updatedAt=null;}
   rebuild();
 }
 function rebuild(){
   // data.js ko WORDS base ho; teslai na bigari copy bata merge
-  const base=WORDS.filter(w=>!w._custom&&!w._origKo);
   ALL=[];
-  base.forEach(w=>{
+  WORDS.forEach(w=>{
     if(DATA.deletedWords.includes(w.ko))return;
-    if(DATA.editedWords[w.ko])ALL.push({...DATA.editedWords[w.ko],_origKo:w.ko});
+    if(DATA.editedWords[w.ko])ALL.push({...DATA.editedWords[w.ko],_origKo:w.ko,_custom:!!w._custom,_static:!!w._static});
     else ALL.push({...w});
   });
   DATA.words.forEach(w=>{if(w&&w.ko&&w.ne)ALL.push({...w,_custom:true});});
 }
 async function saveAll(msg){
   const { _updatedAt, ...data }=DATA;
-  const r=await apiPost({action:'save',password:PW,data});
-  if(!r.ok)throw new Error(r.j.error||('save fail '+r.status));
-  DATA._updatedAt=r.j.updatedAt;
-  // main site le cache bata pani dekhauos
-  try{localStorage.setItem('keps_remote_v2',JSON.stringify({...data,updatedAt:r.j.updatedAt}));}catch(e){}
+  data.updatedAt=new Date().toISOString();
+  localStorage.setItem(KEPS_ADMIN_KEY,JSON.stringify(data));
+  DATA._updatedAt=data.updatedAt;
   rebuild();renderAll();
-  $('flash').textContent=msg||'Save bhayo.';
+  $('flash').textContent=(msg||'Save bhayo.')+' (yo device ma matra)';
 }
 function guard(fn){return async(...a)=>{try{await fn(...a)}catch(e){$('flash').className='msg';$('flash').textContent='Error: '+e.message+' (CORS/backend check gara)';}};}
 
@@ -134,7 +123,7 @@ function renderAll(){
   const cats=[...new Set(ALL.map(w=>w.cat).filter(Boolean))];
   $('stCats').textContent=cats.length;
   $('catList').innerHTML=cats.map(c=>'<option value="'+esc(c)+'">').join('');
-  $('stUpdated').textContent=DATA._updatedAt?('Pachhillo update: '+new Date(DATA._updatedAt).toLocaleString()):'';
+  $('stUpdated').textContent=DATA._updatedAt?('Yo device ma pachhillo update: '+new Date(DATA._updatedAt).toLocaleString()):'Yo device ma ahile samma change chhaina.';
   renderWords();initDaily();renderDaily();
 }
 function renderWords(){
@@ -145,8 +134,8 @@ function renderWords(){
     const key=esc(w._origKo||w.ko);
     return '<div class="item"><div><span class="ko">'+esc(w.ko)+'</span> '+(w._custom?'<span class="badge">admin</span>':w._origKo?'<span class="badge">edit</span>':'')+
     '<div class="sub">'+esc(w.rom||'')+' · '+esc(w.ne)+' · '+esc(w.en||'')+' · '+esc(w.cat||'')+'</div></div>'+
-    '<div class="row" style="flex:0 0 auto"><button class="small ghost" data-edit="'+key+'" data-custom="'+(w._custom?1:0)+'">Edit</button>'+
-    '<button class="small danger" data-del="'+key+'" data-custom="'+(w._custom?1:0)+'">Delete</button></div></div>';
+    '<div class="row" style="flex:0 0 auto"><button class="small ghost" data-edit="'+key+'" data-custom="'+((w._custom&&!w._static)?1:0)+'">Edit</button>'+
+    '<button class="small danger" data-del="'+key+'" data-custom="'+((w._custom&&!w._static)?1:0)+'">Delete</button></div></div>';
   }).join('')||'<p class="sub">Kehi bhetiyena.</p>';
 }
 $('wordList').addEventListener('click',e=>{
@@ -155,7 +144,7 @@ $('wordList').addEventListener('click',e=>{
   if(del)guard(deleteWord)(del.dataset.del,del.dataset.custom==='1');
 });
 function startEdit(key,custom){
-  const w=ALL.find(x=>custom?(x._custom&&x.ko===key):((x._origKo||x.ko)===key&&!x._custom));
+  const w=ALL.find(x=>custom?(x._custom&&!x._static&&x.ko===key):((x._origKo||x.ko)===key&&!(x._custom&&!x._static)));
   if(!w)return;editKey={key,custom};
   $('wKo').value=w.ko;$('wRom').value=w.rom||'';$('wNe').value=w.ne;$('wEn').value=w.en||'';$('wCat').value=w.cat||'';
   $('wordFormTitle').textContent='शब्द edit gara';$('cancelEdit').classList.remove('hidden');
@@ -244,22 +233,24 @@ document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+b.dataset.tab));
 });
 $('showPw').onclick=()=>{const i=$('pw');i.type=i.type==='password'?'text':'password';};
-$('logout').onclick=()=>{sessionStorage.removeItem('keps_gh_admin_pw');location.reload();};
+$('logout').onclick=()=>{sessionStorage.removeItem('keps_gh_admin_ok');location.reload();};
 async function unlock(){
-  await pull();
+  pull();
   $('gate').classList.add('hidden');$('panel').classList.remove('hidden');
   renderAll();
 }
 $('loginBtn').onclick=async()=>{
   const p=$('pw').value.trim();if(!p)return;
-  $('gateMsg').className='msg';$('gateMsg').textContent='Check gardai…';
-  try{
-    const r=await apiPost({action:'verify',password:p});
-    if(!r.ok){$('gateMsg').textContent=r.j.error||'Login milena.';return;}
-    PW=p;sessionStorage.setItem('keps_gh_admin_pw',p);
-    await unlock();
-  }catch(e){$('gateMsg').textContent='Backend pugena — CORS deploy bhako chha ki check gara.';}
+  const saved=localStorage.getItem(PW_KEY);
+  if(!saved){
+    if(p.length<4){$('gateMsg').textContent='Password kamti ma 4 character rakha.';return;}
+    if(p!==$('pw2').value.trim()){$('gateMsg').textContent='Password mileko chhaina, feri check gara.';return;}
+    localStorage.setItem(PW_KEY,await hashPw(p));
+  }else if(await hashPw(p)!==saved){$('gateMsg').textContent='Password milena.';return;}
+  sessionStorage.setItem('keps_gh_admin_ok','1');
+  await unlock();
 };
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
-if(PW){apiPost({action:'verify',password:PW}).then(r=>{if(r.ok)return unlock();}).catch(()=>{});}
+if(!localStorage.getItem(PW_KEY)){$('gateTitle').textContent='Password set gara';$('gateSub').textContent='Pahilo choti ho: yo device ko lagi admin password set gara. Birsiyo bhane browser data clear garnu parchha.';$('pw2Wrap').classList.remove('hidden');$('loginBtn').textContent='Password set garera khola';}
+else if(sessionStorage.getItem('keps_gh_admin_ok'))unlock();
 </script></body></html>
