@@ -25,10 +25,10 @@ a{color:#f0abfc}
 <div class="top"><img src="logo.png" alt=""><div><h1>Korean EPS Admin</h1><small>कोरियन ईपीएस · admin panel</small></div></div>
 
 <section class="glass" id="gate">
-<h2 id="gateTitle">Login</h2><p class="sub" id="gateSub">Admin password hala.</p><p class="sub">⚠️ Yo admin GitHub-only ho: password ra sabai change <b>yo device ko browser ma matra</b> save huncha, aru visitor lai dekhdaina. Sabai lai dekhauna Export garera file pathau / site update gara.</p>
+<h2>Login</h2><p class="sub">Admin password hala.</p><p class="sub">⚠️ Yo admin GitHub-only ho: sabai change <b>yo device ko browser ma matra</b> save huncha, aru visitor lai dekhdaina. Sabai lai dekhauna Export garera file pathau / site update gara.</p>
 <label>Password</label>
 <div class="row"><input id="pw" type="password" autocomplete="current-password" placeholder="Password"><button class="ghost" type="button" id="showPw" style="flex:0 0 64px">Dekhau</button></div>
-<div id="pw2Wrap" class="hidden"><label>Password feri hala (confirm)</label><input id="pw2" type="password" autocomplete="new-password" placeholder="Confirm password"></div><button id="loginBtn" style="width:100%">Login gara</button>
+<button id="loginBtn" style="width:100%">Login gara</button>
 <p class="msg" id="gateMsg"></p>
 </section>
 
@@ -79,10 +79,10 @@ a{color:#f0abfc}
 
 <script src="data.js"></script>
 <script>
-// GitHub-only admin: backend chhaina. Password hash + data yo device ko localStorage ma matra.
+// GitHub-only admin: backend chhaina. Fixed password hash code ma, data yo device ko localStorage ma.
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PW_KEY='keps_gh_admin_hash';
+const PW_HASH='55351735a28c385f3cb7c2e0105e7c2acaf720fbfba5e07b8a3fa8ef4d314ac0';
 async function hashPw(p){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('keps:'+p));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
 let DATA=null;          // backend data purai (questions sahit, save garda naharaos)
 let ALL=[];             // base + custom merged (display)
@@ -241,16 +241,10 @@ async function unlock(){
 }
 $('loginBtn').onclick=async()=>{
   const p=$('pw').value.trim();if(!p)return;
-  const saved=localStorage.getItem(PW_KEY);
-  if(!saved){
-    if(p.length<4){$('gateMsg').textContent='Password kamti ma 4 character rakha.';return;}
-    if(p!==$('pw2').value.trim()){$('gateMsg').textContent='Password mileko chhaina, feri check gara.';return;}
-    localStorage.setItem(PW_KEY,await hashPw(p));
-  }else if(await hashPw(p)!==saved){$('gateMsg').textContent='Password milena.';return;}
+  if(await hashPw(p)!==PW_HASH){$('gateMsg').textContent='Password milena.';return;}
   sessionStorage.setItem('keps_gh_admin_ok','1');
   await unlock();
 };
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
-if(!localStorage.getItem(PW_KEY)){$('gateTitle').textContent='Password set gara';$('gateSub').textContent='Pahilo choti ho: yo device ko lagi admin password set gara. Birsiyo bhane browser data clear garnu parchha.';$('pw2Wrap').classList.remove('hidden');$('loginBtn').textContent='Password set garera khola';}
-else if(sessionStorage.getItem('keps_gh_admin_ok'))unlock();
+if(sessionStorage.getItem('keps_gh_admin_ok'))unlock();
 </script></body></html>
