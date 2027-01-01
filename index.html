@@ -159,41 +159,54 @@ section.page.active{display:block!important}
 #siteHero[hidden]{display:none!important}
 #card{touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
 #card:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:4px}
+
+/* ===== mobile-first: compact top, Daily 10 first ===== */
+html,body{max-width:100%;overflow-x:hidden}
+#topbar{max-width:1120px;margin:0 auto;padding:10px 14px 2px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-height:48px}
+.brand .logo{width:44px;height:44px;border-radius:13px;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand b{font-size:1.12rem;line-height:1.05;display:block}
+.brand small{color:var(--muted);font-size:.8rem}
+.top-stat{flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#ddd6fe;font-size:.86rem}
+.top-stat b{color:#fff}
+.quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.quick a{flex:1 1 30%;text-align:center;text-decoration:none;color:#fff;font-weight:800;padding:13px 10px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(124,58,237,.42),rgba(37,99,235,.28));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav a{min-height:44px}
+button,.chip,.opt{min-height:48px}
+input,select{min-height:52px;font-size:16px}
+@media(max-width:640px){
+  #topbar{padding:8px 12px 0}
+  nav{top:6px;margin:8px auto 2px;width:calc(100% - 16px);border-radius:20px;padding:6px;-webkit-overflow-scrolling:touch}
+  nav a{padding:10px 12px;font-size:.9rem}
+  main{padding:10px 10px calc(28px + env(safe-area-inset-bottom))}
+  section{padding:16px 13px;border-radius:22px;margin:10px 0}
+  h2{font-size:1.42rem;gap:9px} h2 .hicon{width:38px;height:38px;border-radius:12px;flex:0 0 auto}
+  .sub{margin-bottom:12px;line-height:1.45}
+  .grid,.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .word,.hcard{padding:13px 11px;border-radius:18px;min-width:0}
+  .ko{font-size:1.28rem;overflow-wrap:anywhere} .ne,.en,.rom{overflow-wrap:anywhere}
+  .card{height:min(68vw,300px);min-height:240px}
+  .face .ko{font-size:2.1rem}
+  .row{gap:8px}.row button{flex:1 1 30%;padding:13px 8px}
+  .cat-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cat-chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .quick a{flex-basis:45%}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:360px){.grid,.hgrid{grid-template-columns:1fr 1fr;gap:8px}.word{padding:11px 9px}.ko{font-size:1.16rem}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5785011018038168" crossorigin="anonymous"></script>
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0618"><script>if("serviceWorker" in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(_reloaded)return;_reloaded=true;location.reload()});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}</script>
 </head>
 <body>
-<div id="splash" onclick="hideSplash()"><picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Korean EPS logo" width="512" height="512" fetchpriority="high" decoding="async"></picture><h1>Korean EPS</h1><p>कोरियन ईपीएस · हरेक दिन १० शब्द सिकौं </p></div>
 
-<header id="siteHero"><div class="hero">
-<div class="hero-main"><span class="sparkle" style="right:28px;top:24px">✦</span><span class="sparkle" style="right:90px;bottom:34px;animation-delay:.8s">✦</span>
-<span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg> EPS-TOPIK Practice</span>
-<h1>Korean EPS<br><span class="grad">कोरियन ईपीएस</span></h1>
-<p>नेपाली विद्यार्थीका लागि दैनिक शब्द, flashcards, quiz, listening र Hangul अभ्यास। एउटै ठाउँमा, सजिलो तरिकाले।</p>
-<div class="hero-cta"><a class="btn" href="#daily">आजका १० शब्द <span class="arrow">→</span></a><a class="btn ghost" href="#quiz">Quiz सुरु गर्नुहोस् <span class="arrow">→</span></a></div>
-<div class="stats"><div class="stat"><b id="statWords">894</b><span>शब्द</span></div><div class="stat"><b id="statCats">21</b><span>Category</span></div><div class="stat"><b>20</b><span>Model प्रश्न</span></div></div></div>
-<div class="hero-side"><div class="logo-row"><picture><source srcset="logo.webp" type="image/webp"><img class="logo" src="logo.png" alt="Korean EPS logo" width="512" height="512"></picture><div><b style="font-size:1.15rem">आजको अभ्यास</b><div style="color:var(--muted)">Daily 10 बाट सुरु गर्नुहोस्</div></div></div>
-<div class="terminal" aria-label="Practice demo"><div class="term-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-dim">korean-eps · practice</span></div>
-<div><span class="term-dim">$</span> daily-10 --start</div>
-<div><span class="term-ok">✓</span> <span class="term-ko">안녕하세요</span> <span class="term-dim">annyeonghaseyo</span></div>
-<div><span class="term-ok">✓</span> नमस्ते · Hello</div>
-<div><span class="term-dim">$</span> quiz --questions 10 <span class="cursor"></span></div></div>
-<div class="bento-card" style="min-height:auto"><b>सुन्नुहोस्, बोल्नुहोस्, सम्झनुहोस्</b><p>हरेक शब्दमा उच्चारण सुन्ने button छ।</p></div>
-</div></div></header>
+<header id="topbar"><a class="brand" href="#daily" aria-label="Korean EPS home"><picture><source srcset="logo.webp" type="image/webp"><img class="logo" src="logo.png" alt="" width="512" height="512"></picture><span><b>Korean EPS</b><small>कोरियन ईपीएस</small></span></a><span class="top-stat"><b id="statWords">894</b> शब्द</span></header>
 <nav>
 <a href="#daily" data-page="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>आजका १० शब्द</a><a href="#flash" data-page="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Flashcards</a><a href="#words" data-page="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>शब्द सूची</a><a href="#quiz" data-page="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Quiz</a><a href="#model" data-page="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Model प्रश्न</a><a href="#listening" data-page="listening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-4ZM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-4Z"/></svg>Listening</a><a href="#hangul" data-page="hangul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>Hangul</a><a href="#contact" data-page="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Contact</a>
 </nav>
 <main>
-<section id="daily" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>आजका १० शब्द · Daily 10</h2><p class="sub">हरेक दिन नयाँ १० शब्द आउँछन्। button थिचेर उच्चारण सुन्नुहोस्।</p><div class="features">
-<article class="feature"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Flashcards</h3><p>Card उल्टाएर अर्थ सम्झनुहोस्। थाहा भएको र सिक्दै गरेको छुट्याउनुहोस्।</p><a href="#flash">अभ्यास गर्नुहोस् <span class="arrow">→</span></a></article>
-<article class="feature"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></div><h3>Quiz र Model प्रश्न</h3><p>१० quiz प्रश्न र २० EPS model प्रश्न, उत्तरपछि नेपाली व्याख्यासहित।</p><a href="#model">प्रश्न हेर्नुहोस् <span class="arrow">→</span></a></article>
-<article class="feature"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-4ZM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-4Z"/></svg></div><h3>Listening अभ्यास</h3><p>कोरियन आवाज सुनेर सही नेपाली अर्थ छान्नुहोस्।</p><a href="#listening">सुन्न सुरु गर्नुहोस् <span class="arrow">→</span></a></article></div>
-<div class="bento"><div class="bento-card big"><span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Daily Goal</span><h3 style="color:#fff;font-size:1.6rem;margin:14px 0 6px">हरेक दिन १० शब्द</h3><p>सानो अभ्यास, हरेक दिन। EPS तयारीका लागि यही बानी सबैभन्दा काम लाग्छ।</p></div>
-<div class="bento-card"><b>21 Category</b><p>क्रियापददेखि safety सम्म, विषयअनुसार शब्द।</p></div>
-<div class="bento-card"><b>Hangul Chart</b><p>अक्षर, नेपाली उच्चारण र उदाहरण शब्द।</p></div>
-<div class="bento-card"><b>894 शब्द</b><p>Admin बाट थपिएका नयाँ शब्द पनि यही सूचीमा आउँछन्।</p></div>
-<div class="bento-card"><b>Free Practice</b><p>Login चाहिँदैन। खोलेर सिधै अभ्यास गर्नुहोस्।</p></div></div><div class="grid" id="dailyGrid"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div></section>
+<section id="daily" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>आजका १० शब्द · Daily 10</h2><p class="sub">हरेक दिन नयाँ १० शब्द आउँछन्। button थिचेर उच्चारण सुन्नुहोस्।</p><div class="grid" id="dailyGrid"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div><div class="quick"><a href="#flash">Flashcards →</a><a href="#quiz">Quiz →</a><a href="#model">Model प्रश्न →</a><a href="#listening">Listening →</a><a href="#hangul">Hangul →</a></div></section>
 
 <section id="flash" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>Flashcards</h2><p class="sub">Card मा click गरेर उल्टाउनुहोस्।</p>
 <div class="flash"><div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard उल्टाउनुहोस्" onclick="flipCard(event)" onkeydown="if(event.key==='Enter'||event.key===' ')flipCard(event)">
@@ -266,7 +279,7 @@ seen.add(WORDS[0].ko);showCard(WORDS[0]);
 const cats=[...new Set(WORDS.map(w=>w.cat))];
 catFilter.innerHTML='<option value="">सबै Category</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
 document.getElementById('statWords').textContent=WORDS.length;
-document.getElementById('statCats').textContent=cats.length;
+{const _sc=document.getElementById('statCats');if(_sc)_sc.textContent=cats.length;}
 function renderChips(){const cur=catFilter.value;catChips.innerHTML='<button type="button" class="chip'+(!cur?' active':'')+'" onclick="pickCat(\'\')">सबै<small>'+WORDS.length+'</small></button>'+cats.map(c=>{const n=WORDS.filter(w=>w.cat===c).length;return '<button type="button" class="chip'+(cur===c?' active':'')+'" onclick="pickCat(this.dataset.cat)" data-cat="'+esc(c)+'">'+esc(c)+'<small>'+n+'</small></button>'}).join('');}
 function pickCat(c){catFilter.value=c;_showAll=false;renderList();}
 let _searchTimer=null,_showAll=false;
