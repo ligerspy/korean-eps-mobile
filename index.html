@@ -165,8 +165,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .brand small{color:var(--muted);font-size:.8rem}
 .top-stat{flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#ddd6fe;font-size:.86rem}
 .top-stat b{color:#fff}
-.quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.quick a{flex:1 1 30%;text-align:center;text-decoration:none;color:#fff;font-weight:800;padding:13px 10px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(124,58,237,.42),rgba(37,99,235,.28));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 nav a{min-height:44px}
 button,.chip,.opt{min-height:48px}
 input,select{min-height:52px;font-size:16px}
@@ -187,7 +185,6 @@ input,select{min-height:52px;font-size:16px}
   .cat-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto}
-  .quick a{flex-basis:45%}
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 @media(max-width:360px){.grid,.hgrid{grid-template-columns:1fr 1fr;gap:8px}.word{padding:11px 9px}.ko{font-size:1.16rem}}
@@ -196,6 +193,18 @@ input,select{min-height:52px;font-size:16px}
 #siteHero{max-width:1120px;margin:10px auto 0;padding:0 14px}
 #siteHero .hero{grid-template-columns:1fr}
 @media(max-width:640px){#siteHero{padding:0 10px;margin-top:8px}.hero-main{padding:20px 17px;border-radius:24px}.eyebrow{font-size:.68rem;padding:6px 10px}header h1,#siteHero h1{font-size:clamp(2rem,11vw,2.7rem);margin:12px 0 9px}#siteHero p{font-size:.96rem;line-height:1.55}.hero-cta{margin-top:16px;gap:8px}.hero-cta .btn{flex:1 1 42%;justify-content:center;padding:12px 10px;font-size:.92rem}.stats{margin-top:16px;gap:8px}.stat{padding:10px 8px;border-radius:15px}.stat b{font-size:1.15rem}.stat span{font-size:.74rem}}
+
+/* center nav + hero (Darshan screenshot) */
+nav{justify-content:flex-start}
+nav a:first-child{margin-left:auto} nav a:last-child{margin-right:auto}
+.hero-main{text-align:center}
+.hero-main .eyebrow{display:inline-flex;margin:0 auto}
+#siteHero h1,#siteHero p{margin-left:auto;margin-right:auto;text-align:center}
+#siteHero p{max-width:560px}
+.hero-cta{justify-content:center;align-items:center}
+.stats{justify-content:center}
+.stat{text-align:center}
+@media(max-width:640px){.hero-cta{justify-content:center}.hero-cta .btn{flex:0 1 auto;min-width:42%}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5785011018038168" crossorigin="anonymous"></script>
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0618"><script>if("serviceWorker" in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(_reloaded)return;_reloaded=true;location.reload()});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}</script>
@@ -208,7 +217,7 @@ input,select{min-height:52px;font-size:16px}
 </nav>
 <div id="siteHero"><div class="hero"><div class="hero-main"><span class="eyebrow">✦ EPS-TOPIK Practice</span><h1><span class="grad">Korean EPS<br>कोरियन ईपीएस</span></h1><p>नेपाली विद्यार्थीका लागि दैनिक शब्द, flashcards, quiz, listening र Hangul अभ्यास। एउटै ठाउँमा, सजिलो तरिकाले।</p><div class="hero-cta"><a class="btn" href="#daily">आजका १० शब्द <span class="arrow">→</span></a><a class="btn ghost" href="#quiz">Quiz सुरु गर्नुहोस् <span class="arrow">→</span></a></div><div class="stats"><div class="stat"><b id="heroWords">894</b><span>शब्द</span></div><div class="stat"><b>21</b><span>Category</span></div><div class="stat"><b>20</b><span>Model प्रश्न</span></div></div></div></div></div>
 <main>
-<section id="daily" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>आजका १० शब्द · Daily 10</h2><p class="sub">हरेक दिन नयाँ १० शब्द आउँछन्। button थिचेर उच्चारण सुन्नुहोस्।</p><div class="grid" id="dailyGrid"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div><div class="quick"><a href="#flash">Flashcards →</a><a href="#quiz">Quiz →</a><a href="#model">Model प्रश्न →</a><a href="#listening">Listening →</a><a href="#hangul">Hangul →</a></div></section>
+<section id="daily" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>आजका १० शब्द · Daily 10</h2><p class="sub">हरेक दिन नयाँ १० शब्द आउँछन्। button थिचेर उच्चारण सुन्नुहोस्।</p><div class="grid" id="dailyGrid"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div></section>
 
 <section id="flash" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>Flashcards</h2><p class="sub">Card मा click गरेर उल्टाउनुहोस्।</p>
 <div class="flash"><div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard उल्टाउनुहोस्" onclick="flipCard(event)" onkeydown="if(event.key==='Enter'||event.key===' ')flipCard(event)">
@@ -374,7 +383,7 @@ function showPage(id){
   if(!id) id=(location.hash||'#daily').slice(1);
   if(!PAGES.includes(id)) id='daily';
   PAGES.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
-  document.querySelectorAll('nav a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+  document.querySelectorAll('nav a[data-page]').forEach(a=>{a.classList.toggle('active',a.dataset.page===id);if(a.dataset.page===id){try{a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(e){}}});
   const hero=document.getElementById('siteHero');
   if(hero) hero.hidden=(id!=='daily');
   window.scrollTo({top:0,left:0,behavior:'instant'});
